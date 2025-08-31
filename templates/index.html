@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>🌱 Predict Your Crop</h2>
+        
+        <form action="/" method="post">
+            <input type="number" name="fym" placeholder="Enter FYM (kg/ha)" required>
+            <input type="number" name="n" placeholder="Enter Nitrogen (N) Value" required>
+            <input type="number" name="p2o5" placeholder="Enter Phosphorus (P₂O₅) Value" required>
+            <input type="number" name="k2o" placeholder="Enter Potassium (K₂O) Value" required>
+            <button type="submit">Predict Crop</button>
+        </form>
+
+        {% if crop %}
+        <div class="prediction">
+            🌾 Recommended Crop: <strong>{{ crop }}</strong>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
